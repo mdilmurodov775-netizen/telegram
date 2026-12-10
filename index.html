@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168acd">
+  <title>Telegram Clone</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./res.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-logo">➤</div>
+      <h1 id="authTitle">Telegram Clone</h1>
+      <p id="authDescription">Xabar almashish uchun telefon raqamingizni kiriting.</p>
+
+      <form id="phoneForm" class="auth-form">
+        <label for="countryCode">Davlat kodi</label>
+        <select id="countryCode">
+          <option value="+998">🇺🇿 O‘zbekiston (+998)</option>
+          <option value="+7">🇷🇺 Rossiya (+7)</option>
+          <option value="+1">🇺🇸 AQSH (+1)</option>
+          <option value="+44">🇬🇧 Buyuk Britaniya (+44)</option>
+          <option value="+90">🇹🇷 Turkiya (+90)</option>
+        </select>
+        <label for="phoneNumber">Telefon raqami</label>
+        <input id="phoneNumber" type="tel" placeholder="90 123 45 67" autocomplete="tel-national" required>
+        <button class="primary-btn" type="submit">Davom etish</button>
+      </form>
+
+      <form id="codeForm" class="auth-form hidden">
+        <div class="demo-code">
+          <span>DEMO TASDIQLASH KODI</span>
+          <strong id="demoCode">00000</strong>
+          <small>Bu kod faqat ushbu demo sayt uchun.</small>
+        </div>
+        <label for="verificationCode">Tasdiqlash kodini kiriting</label>
+        <input id="verificationCode" type="text" inputmode="numeric" maxlength="6" placeholder="Kodni kiriting" required>
+        <p id="codeError" class="error-message"></p>
+        <button class="primary-btn" type="submit">Tasdiqlash</button>
+        <button id="resendCode" class="text-btn" type="button">Yangi demo kod olish</button>
+        <button id="backToPhone" class="text-btn" type="button">Orqaga</button>
+      </form>
+
+      <form id="profileForm" class="auth-form hidden">
+        <div class="avatar-upload">
+          <img id="profilePreview" src="" alt="Profil rasmi">
+          <label for="profileImage">📷 Rasm tanlash</label>
+          <input id="profileImage" type="file" accept="image/*">
+        </div>
+        <label for="firstName">Ism</label>
+        <input id="firstName" type="text" maxlength="30" placeholder="Ismingiz" required>
+        <label for="lastName">Familiya</label>
+        <input id="lastName" type="text" maxlength="30" placeholder="Familiyangiz">
+        <label for="username">Username</label>
+        <input id="username" type="text" maxlength="24" placeholder="@username">
+        <label for="bio">Bio</label>
+        <textarea id="bio" maxlength="120" placeholder="O'zingiz haqingizda..."></textarea>
+        <button class="primary-btn" type="submit">Profilni saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <main id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <header class="sidebar-header">
+        <button id="menuButton" class="icon-btn" aria-label="Menyu">☰</button>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Qidirish">
+        </div>
+        <button id="newChatButton" class="icon-btn" aria-label="Yangi chat">＋</button>
+      </header>
+
+      <div id="sideMenu" class="side-menu hidden">
+        <button id="myProfileButton">👤 Profilim</button>
+        <button id="newGroupButton">👥 Yangi guruh</button>
+        <button id="contactsButton">📇 Kontaktlar</button>
+        <button id="notificationsButton">🔔 Bildirishnomalar</button>
+        <button id="themeButton">🌙 Tungi rejim</button>
+        <button id="logoutButton">↪ Chiqish</button>
+      </div>
+
+      <div class="list-heading">
+        <span>CHATLAR</span>
+        <button id="allChatsButton" class="small-action">Barchasi</button>
+      </div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-footer">
+        <span>Telegram Clone</span>
+        <span class="online-dot"></span>
+        <span>Demo versiya</span>
+      </div>
+    </aside>
+
+    <section id="chatPanel" class="chat-panel">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✉</div>
+        <h2>Telegram Clone</h2>
+        <p>Yozishmalarni boshlash uchun chap tomondan chat tanlang.</p>
+      </div>
+
+      <div id="conversation" class="conversation hidden">
+        <header class="conversation-header">
+          <button id="backButton" class="icon-btn back-button" aria-label="Chatlar">‹</button>
+          <div id="activeAvatar" class="avatar">A</div>
+          <div class="chat-heading">
+            <strong id="activeChatName">Chat nomi</strong>
+            <small id="activeChatStatus">online</small>
+          </div>
+          <div class="header-actions">
+            <button id="chatSearchButton" class="icon-btn" title="Chat ichidan qidirish">⌕</button>
+            <button id="chatMenuButton" class="icon-btn" title="Chat sozlamalari">⋮</button>
+          </div>
+        </header>
+
+        <div id="chatTools" class="chat-tools hidden">
+          <input id="messageSearchInput" type="search" placeholder="Ushbu chatdan qidirish...">
+          <button id="closeChatSearch" class="icon-btn">✕</button>
+        </div>
+
+        <div id="chatMenu" class="chat-menu hidden">
+          <button id="pinChatButton">📌 Chatni pin qilish</button>
+          <button id="archiveChatButton">📦 Arxivlash</button>
+          <button id="clearChatButton">🧹 Chatni tozalash</button>
+          <button id="deleteChatButton">🗑 Chatni o‘chirish</button>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <div id="replyPreview" class="reply-preview hidden">
+          <div>
+            <strong>Javob yozilmoqda</strong>
+            <span id="replyText"></span>
+          </div>
+          <button id="cancelReply" class="icon-btn">✕</button>
+        </div>
+
+        <div class="composer-area">
+          <div id="emojiPanel" class="picker-panel hidden"></div>
+          <div id="stickerPanel" class="picker-panel sticker-panel hidden"></div>
+          <div id="keyboardPanel" class="virtual-keyboard hidden"></div>
+
+          <div class="composer">
+            <button id="emojiButton" class="icon-btn" title="Emoji">☺</button>
+            <button id="stickerButton" class="icon-btn" title="Stikerlar">▧</button>
+            <button id="keyboardButton" class="icon-btn" title="Virtual klaviatura">⌨</button>
+            <button id="attachButton" class="icon-btn" title="Fayl biriktirish">＋</button>
+            <input id="fileInput" type="file" accept="image/*,.pdf,.txt" hidden>
+            <textarea id="messageInput" rows="1" placeholder="Xabar yozing..."></textarea>
+            <button id="sendButton" class="send-btn" title="Yuborish">➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">✕</button>
+      <h2 id="modalTitle">Yangi chat</h2>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

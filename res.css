@@ -1,0 +1,187 @@
+@media (max-width: 900px) {
+  .sidebar {
+    width: 310px;
+    flex-basis: 310px;
+  }
+
+  .messages {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .message-row {
+    max-width: 88%;
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    overflow: hidden;
+  }
+
+  .app {
+    height: 100dvh;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: 0 0 100%;
+    border-right: 0;
+  }
+
+  .chat-panel {
+    display: none;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .app.mobile-chat-open .sidebar {
+    display: none;
+  }
+
+  .app.mobile-chat-open .chat-panel {
+    display: block;
+  }
+
+  .conversation-header {
+    min-height: 62px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .back-button {
+    display: inline-grid;
+    font-size: 30px;
+  }
+
+  .conversation-header .avatar {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .chat-heading strong {
+    font-size: 13px;
+  }
+
+  .header-actions {
+    gap: 0;
+  }
+
+  .header-actions .icon-btn {
+    width: 34px;
+    flex-basis: 34px;
+  }
+
+  .messages {
+    padding: 17px 11px;
+    gap: 9px;
+  }
+
+  .message-row {
+    max-width: 92%;
+  }
+
+  .message-bubble {
+    padding: 9px 11px 7px;
+  }
+
+  .message-bubble p {
+    font-size: 12px;
+  }
+
+  .composer-area {
+    padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .composer {
+    gap: 2px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .composer .icon-btn {
+    width: 32px;
+    height: 36px;
+    flex-basis: 32px;
+    font-size: 18px;
+  }
+
+  .composer textarea {
+    font-size: 13px;
+    padding: 9px 3px;
+  }
+
+  .send-btn {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .picker-panel,
+  .virtual-keyboard {
+    left: 8px;
+    width: calc(100% - 16px);
+    bottom: calc(100% + 5px);
+  }
+
+  .chat-tools {
+    padding: 7px 10px;
+  }
+
+  .chat-menu {
+    right: 8px;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .sidebar-header {
+    height: 65px;
+    padding: 10px;
+  }
+
+  .chat-list {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar-header {
+    gap: 5px;
+  }
+
+  .sidebar-header .icon-btn {
+    width: 34px;
+    flex-basis: 34px;
+  }
+
+  .chat-item {
+    gap: 9px;
+    padding: 10px 7px;
+  }
+
+  .chat-item .avatar {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+
+  .composer .icon-btn:nth-child(3) {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 24px 17px;
+  }
+}
+
+@media (min-width: 651px) {
+  .back-button {
+    display: none;
+  }
+}
