@@ -1,187 +1,88 @@
-@media (max-width: 900px) {
-  .sidebar {
-    width: 310px;
-    flex-basis: 310px;
-  }
-
-  .messages {
-    padding-left: 22px;
-    padding-right: 22px;
-  }
-
-  .message-row {
-    max-width: 88%;
-  }
+@media (max-width:1100px) {
+  .desktop-nav { gap:13px; }
+  .desktop-nav a { font-size:11px; }
+  .hero { gap:30px; }
+  .hero-visual { height:440px; }
+  .product-grid { grid-template-columns:repeat(3,1fr); }
+  .category-grid { grid-template-columns:repeat(3,1fr); }
 }
-
-@media (max-width: 650px) {
-  body {
-    overflow: hidden;
-  }
-
-  .app {
-    height: 100dvh;
-    min-height: 0;
-    width: 100%;
-  }
-
-  .sidebar {
-    width: 100%;
-    flex: 0 0 100%;
-    border-right: 0;
-  }
-
-  .chat-panel {
-    display: none;
-    width: 100%;
-    flex: 0 0 100%;
-  }
-
-  .app.mobile-chat-open .sidebar {
-    display: none;
-  }
-
-  .app.mobile-chat-open .chat-panel {
-    display: block;
-  }
-
-  .conversation-header {
-    min-height: 62px;
-    padding: 8px 10px;
-    gap: 8px;
-  }
-
-  .back-button {
-    display: inline-grid;
-    font-size: 30px;
-  }
-
-  .conversation-header .avatar {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-  }
-
-  .chat-heading strong {
-    font-size: 13px;
-  }
-
-  .header-actions {
-    gap: 0;
-  }
-
-  .header-actions .icon-btn {
-    width: 34px;
-    flex-basis: 34px;
-  }
-
-  .messages {
-    padding: 17px 11px;
-    gap: 9px;
-  }
-
-  .message-row {
-    max-width: 92%;
-  }
-
-  .message-bubble {
-    padding: 9px 11px 7px;
-  }
-
-  .message-bubble p {
-    font-size: 12px;
-  }
-
-  .composer-area {
-    padding: 8px 8px max(10px, env(safe-area-inset-bottom));
-  }
-
-  .composer {
-    gap: 2px;
-    padding: 5px;
-    border-radius: 14px;
-  }
-
-  .composer .icon-btn {
-    width: 32px;
-    height: 36px;
-    flex-basis: 32px;
-    font-size: 18px;
-  }
-
-  .composer textarea {
-    font-size: 13px;
-    padding: 9px 3px;
-  }
-
-  .send-btn {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
-  }
-
-  .picker-panel,
-  .virtual-keyboard {
-    left: 8px;
-    width: calc(100% - 16px);
-    bottom: calc(100% + 5px);
-  }
-
-  .chat-tools {
-    padding: 7px 10px;
-  }
-
-  .chat-menu {
-    right: 8px;
-  }
-
-  .auth-card {
-    padding: 28px 22px;
-  }
-
-  .sidebar-header {
-    height: 65px;
-    padding: 10px;
-  }
-
-  .chat-list {
-    padding-left: 7px;
-    padding-right: 7px;
-  }
+@media (max-width:800px) {
+  .container { width:calc(100% - 36px); }
+  .announcement-right { display:none; }
+  .header-main { min-height:70px; }
+  .desktop-nav { display:none; }
+  .menu-toggle { display:grid; }
+  .mobile-nav.open { display:flex; }
+  .header-actions { gap:2px; }
+  .hero { grid-template-columns:1fr; padding-top:35px; gap:30px; }
+  .hero-copy { max-width:600px; }
+  .hero-visual { height:420px; }
+  .benefits { grid-template-columns:repeat(2,1fr); }
+  .category-grid { grid-template-columns:repeat(2,1fr); }
+  .promo { grid-template-columns:1fr; }
+  .promo-image { min-height:280px; }
+  .promo-content { padding:35px; }
+  .product-grid { grid-template-columns:repeat(2,1fr); gap:22px 12px; }
+  .product-image-wrap { height:230px; }
+  .testimonial-grid { grid-template-columns:1fr; }
+  .newsletter-inner { flex-direction:column; align-items:flex-start; }
+  .newsletter form { width:100%; }
+  .footer-grid { grid-template-columns:repeat(2,1fr); }
 }
-
-@media (max-width: 380px) {
-  .sidebar-header {
-    gap: 5px;
-  }
-
-  .sidebar-header .icon-btn {
-    width: 34px;
-    flex-basis: 34px;
-  }
-
-  .chat-item {
-    gap: 9px;
-    padding: 10px 7px;
-  }
-
-  .chat-item .avatar {
-    width: 43px;
-    height: 43px;
-    flex-basis: 43px;
-  }
-
-  .composer .icon-btn:nth-child(3) {
-    display: none;
-  }
-
-  .auth-card {
-    padding: 24px 17px;
-  }
+@media (max-width:520px) {
+  .container { width:calc(100% - 28px); }
+  .announcement { font-size:9px; }
+  .logo { font-size:21px; }
+  .header-actions { gap:0; }
+  .header-actions .icon-btn { width:32px; height:34px; font-size:18px; }
+  .hero-copy h1 { font-size:43px; }
+  .hero-copy p { font-size:12px; }
+  .hero-buttons { gap:15px; }
+  .hero-buttons .btn { padding:13px 14px; }
+  .hero-visual { height:330px; }
+  .hero-stamp { width:60px; height:60px; right:-5px; font-size:8px; }
+  .hero-image-label { bottom:15px; left:12px; padding:10px 12px; }
+  .hero-controls { right:10px; bottom:12px; gap:7px; }
+  .benefits { gap:18px 10px; }
+  .benefit { gap:8px; }
+  .benefit>span { font-size:21px; }
+  .benefit strong { font-size:10px; }
+  .benefit small { font-size:9px; }
+  .section { padding-top:65px; }
+  .section-heading { align-items:flex-start; flex-direction:column; margin-bottom:22px; }
+  .section-heading h2 { font-size:31px; }
+  .category-grid { gap:10px; }
+  .category-card { min-height:155px; }
+  .category-card strong { font-size:15px; }
+  .promo { margin-top:60px; }
+  .promo-image { min-height:220px; }
+  .promo-content { padding:25px 20px; }
+  .promo h2 { font-size:29px; }
+  .catalog-toolbar { align-items:flex-start; flex-direction:column; }
+  .filter-chips { flex-wrap:nowrap; overflow-x:auto; width:100%; padding-bottom:6px; }
+  .chip { white-space:nowrap; }
+  .catalog-toolbar select { width:100%; }
+  .product-grid { gap:20px 10px; }
+  .product-image-wrap { height:175px; }
+  .product-info h3 { font-size:14px; }
+  .product-description { font-size:9px; }
+  .product-price { font-size:12px; }
+  .product-actions { flex-direction:column; }
+  .product-actions button { padding:9px 4px; }
+  .quick-view { display:none; }
+  .quote-section { margin-top:60px; padding:60px 0; }
+  .quote-inner h2 { font-size:31px; }
+  .newsletter { margin-top:60px; padding:40px 0; }
+  .newsletter h2 { font-size:24px; }
+  .newsletter form { flex-direction:column; }
+  .newsletter input { min-height:46px; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:28px 15px; }
+  .footer-bottom { flex-direction:column; gap:10px; line-height:1.6; }
+  .modal { padding:25px 18px; }
+  .product-detail { grid-template-columns:1fr; }
+  .product-detail img { max-height:250px; }
+  .drawer { padding:18px; }
 }
-
-@media (min-width: 651px) {
-  .back-button {
-    display: none;
-  }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }

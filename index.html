@@ -3,169 +3,228 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#168acd">
-  <title>Telegram Clone</title>
+  <meta name="theme-color" content="#f7f5f0">
+  <title>HOME STORE — Premium Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./res.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <div id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div class="brand-logo">➤</div>
-      <h1 id="authTitle">Telegram Clone</h1>
-      <p id="authDescription">Xabar almashish uchun telefon raqamingizni kiriting.</p>
-
-      <form id="phoneForm" class="auth-form">
-        <label for="countryCode">Davlat kodi</label>
-        <select id="countryCode">
-          <option value="+998">🇺🇿 O‘zbekiston (+998)</option>
-          <option value="+7">🇷🇺 Rossiya (+7)</option>
-          <option value="+1">🇺🇸 AQSH (+1)</option>
-          <option value="+44">🇬🇧 Buyuk Britaniya (+44)</option>
-          <option value="+90">🇹🇷 Turkiya (+90)</option>
-        </select>
-        <label for="phoneNumber">Telefon raqami</label>
-        <input id="phoneNumber" type="tel" placeholder="90 123 45 67" autocomplete="tel-national" required>
-        <button class="primary-btn" type="submit">Davom etish</button>
-      </form>
-
-      <form id="codeForm" class="auth-form hidden">
-        <div class="demo-code">
-          <span>DEMO TASDIQLASH KODI</span>
-          <strong id="demoCode">00000</strong>
-          <small>Bu kod faqat ushbu demo sayt uchun.</small>
-        </div>
-        <label for="verificationCode">Tasdiqlash kodini kiriting</label>
-        <input id="verificationCode" type="text" inputmode="numeric" maxlength="6" placeholder="Kodni kiriting" required>
-        <p id="codeError" class="error-message"></p>
-        <button class="primary-btn" type="submit">Tasdiqlash</button>
-        <button id="resendCode" class="text-btn" type="button">Yangi demo kod olish</button>
-        <button id="backToPhone" class="text-btn" type="button">Orqaga</button>
-      </form>
-
-      <form id="profileForm" class="auth-form hidden">
-        <div class="avatar-upload">
-          <img id="profilePreview" src="" alt="Profil rasmi">
-          <label for="profileImage">📷 Rasm tanlash</label>
-          <input id="profileImage" type="file" accept="image/*">
-        </div>
-        <label for="firstName">Ism</label>
-        <input id="firstName" type="text" maxlength="30" placeholder="Ismingiz" required>
-        <label for="lastName">Familiya</label>
-        <input id="lastName" type="text" maxlength="30" placeholder="Familiyangiz">
-        <label for="username">Username</label>
-        <input id="username" type="text" maxlength="24" placeholder="@username">
-        <label for="bio">Bio</label>
-        <textarea id="bio" maxlength="120" placeholder="O'zingiz haqingizda..."></textarea>
-        <button class="primary-btn" type="submit">Profilni saqlash</button>
-      </form>
-    </div>
+  <div class="announcement">
+    <span>✦</span> HOME STORE — uyingiz uchun nafis tanlov
+    <span class="announcement-right">Yetkazib berish: O‘zbekiston bo‘ylab</span>
   </div>
 
-  <main id="app" class="app hidden">
-    <aside id="sidebar" class="sidebar">
-      <header class="sidebar-header">
-        <button id="menuButton" class="icon-btn" aria-label="Menyu">☰</button>
-        <div class="search-box">
-          <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Qidirish">
-        </div>
-        <button id="newChatButton" class="icon-btn" aria-label="Yangi chat">＋</button>
-      </header>
+  <header class="header" id="top">
+    <div class="header-main container">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+      <a class="logo" href="#top">HOME<span>    Cosy with these</span></a>
 
-      <div id="sideMenu" class="side-menu hidden">
-        <button id="myProfileButton">👤 Profilim</button>
-        <button id="newGroupButton">👥 Yangi guruh</button>
-        <button id="contactsButton">📇 Kontaktlar</button>
-        <button id="notificationsButton">🔔 Bildirishnomalar</button>
-        <button id="themeButton">🌙 Tungi rejim</button>
-        <button id="logoutButton">↪ Chiqish</button>
+      <nav class="desktop-nav" id="desktopNav">
+        <a href="#top">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#new">Yangi kolleksiya</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Qidiruv">⌕</button>
+        <button class="icon-btn" id="favoritesOpen" aria-label="Sevimlilar">♡<small id="favoriteCount">0</small></button>
+        <button class="icon-btn cart-trigger" id="cartOpen" aria-label="Savatcha">▢<small id="cartCount">0</small></button>
+        <button class="icon-btn" id="profileOpen" aria-label="Profil">♙</button>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish">☾</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#top">Bosh sahifa</a>
+      <a href="#products">Mahsulotlar</a>
+      <a href="#categories">Kategoriyalar</a>
+      <a href="#new">Yangi kolleksiya</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#contact">Aloqa</a>
+    </div>
+
+    <div class="search-panel" id="searchPanel">
+      <div class="container search-inner">
+        <input id="searchInput" type="search" placeholder="Divan, stol, krovat va boshqalarni qidiring...">
+        <button class="btn btn-dark" id="searchSubmit">Qidirish</button>
+        <button class="icon-btn" id="searchClose">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">YANGI MAVSUM · 2026</span>
+        <h1>Uyingizga <em>nafislik</em> olib kiring.</h1>
+        <p>Har bir burchakda qulaylik, har bir detalda did. Uyingiz uchun tanlangan premium mebellar va dekor kolleksiyasi.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-dark" href="#products">Kolleksiyani ko‘rish <span>↗</span></a>
+          <a class="text-link" href="#categories">Kategoriyalarni ko‘rish</a>
+        </div>
+        <div class="hero-note">
+          <div class="avatar-stack"><span>H</span><span>S</span><span>+</span></div>
+          <div><strong>1 200+</strong><small>mamnun mijozlar</small></div>
+        </div>
       </div>
 
-      <div class="list-heading">
-        <span>CHATLAR</span>
-        <button id="allChatsButton" class="small-action">Barchasi</button>
+      <div class="hero-visual">
+        <div class="hero-image" id="heroImage"></div>
+        <div class="hero-image-label">
+          <span>01 / 05</span>
+          <strong>Living beautifully.</strong>
+        </div>
+        <div class="hero-controls">
+          <button id="heroPrev" aria-label="Oldingi slayd">←</button>
+          <div class="hero-dots" id="heroDots"></div>
+          <button id="heroNext" aria-label="Keyingi slayd">→</button>
+        </div>
+        <div class="hero-stamp">HOME<br>COLLECTION</div>
       </div>
-      <div id="chatList" class="chat-list"></div>
-      <div class="sidebar-footer">
-        <span>Telegram Clone</span>
-        <span class="online-dot"></span>
-        <span>Demo versiya</span>
+    </section>
+
+    <section class="benefits container">
+      <div class="benefit"><span>✧</span><div><strong>Premium sifat</strong><small>Saralangan materiallar</small></div></div>
+      <div class="benefit"><span>⌂</span><div><strong>Bepul maslahat</strong><small>Interyer tanlashda yordam</small></div></div>
+      <div class="benefit"><span>↗</span><div><strong>Ishonchli yetkazish</strong><small>O‘zbekiston bo‘ylab</small></div></div>
+      <div class="benefit"><span>♡</span><div><strong>Did bilan tanlangan</strong><small>Har bir detalga e’tibor</small></div></div>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow">BIZNING TANLOV</span><h2>Kategoriyalar</h2></div>
+        <p>Uyingizning har bir xonasi uchun o‘ziga xos yechimlar.</p>
       </div>
-    </aside>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
 
-    <section id="chatPanel" class="chat-panel">
-      <div id="emptyState" class="empty-state">
-        <div class="empty-icon">✉</div>
-        <h2>Telegram Clone</h2>
-        <p>Yozishmalarni boshlash uchun chap tomondan chat tanlang.</p>
+    <section class="promo container" id="new">
+      <div class="promo-image"></div>
+      <div class="promo-content">
+        <span class="eyebrow">YANGI KOLLEKSIYA</span>
+        <h2>Oddiylikda yashiringan go‘zallik.</h2>
+        <p>Tabiiy ranglar, nafis shakllar va zamonaviy qulaylik — yangi kolleksiyamiz bilan tanishing.</p>
+        <a href="#products" class="btn btn-light">Kolleksiyani ko‘rish ↗</a>
+      </div>
+    </section>
+
+    <section class="section container" id="products">
+      <div class="section-heading products-heading">
+        <div><span class="eyebrow">HOME STORE CATALOG</span><h2>Barcha mahsulotlar</h2></div>
+        <span class="product-total" id="productTotal">64 ta mahsulot</span>
       </div>
 
-      <div id="conversation" class="conversation hidden">
-        <header class="conversation-header">
-          <button id="backButton" class="icon-btn back-button" aria-label="Chatlar">‹</button>
-          <div id="activeAvatar" class="avatar">A</div>
-          <div class="chat-heading">
-            <strong id="activeChatName">Chat nomi</strong>
-            <small id="activeChatStatus">online</small>
-          </div>
-          <div class="header-actions">
-            <button id="chatSearchButton" class="icon-btn" title="Chat ichidan qidirish">⌕</button>
-            <button id="chatMenuButton" class="icon-btn" title="Chat sozlamalari">⋮</button>
-          </div>
-        </header>
-
-        <div id="chatTools" class="chat-tools hidden">
-          <input id="messageSearchInput" type="search" placeholder="Ushbu chatdan qidirish...">
-          <button id="closeChatSearch" class="icon-btn">✕</button>
+      <div class="catalog-toolbar">
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-category="all">Barchasi</button>
         </div>
+        <select id="sortSelect" aria-label="Mahsulotlarni saralash">
+          <option value="default">Saralash: tavsiya etilgan</option>
+          <option value="low">Narx: arzondan qimmatga</option>
+          <option value="high">Narx: qimmatdan arzonga</option>
+          <option value="rating">Eng yuqori reyting</option>
+          <option value="name">Nom bo‘yicha</option>
+        </select>
+      </div>
 
-        <div id="chatMenu" class="chat-menu hidden">
-          <button id="pinChatButton">📌 Chatni pin qilish</button>
-          <button id="archiveChatButton">📦 Arxivlash</button>
-          <button id="clearChatButton">🧹 Chatni tozalash</button>
-          <button id="deleteChatButton">🗑 Chatni o‘chirish</button>
-        </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state hidden" id="emptyState">Bu so‘rov bo‘yicha mahsulot topilmadi.</p>
+      <div class="load-more-wrap"><button class="btn btn-outline" id="loadMore">Yana ko‘rsatish ↓</button></div>
+    </section>
 
-        <div id="messages" class="messages"></div>
+    <section class="quote-section" id="about">
+      <div class="container quote-inner">
+        <span class="eyebrow">HOME STORE FALSAFASI</span>
+        <h2>“Uy — bu shunchaki joy emas. Bu sizning hikoyangiz.”</h2>
+        <p>Biz qulaylik, sifat va estetikani birlashtirib, har bir xonadonga o‘ziga xos muhit yaratishga yordam beramiz.</p>
+      </div>
+    </section>
 
-        <div id="replyPreview" class="reply-preview hidden">
-          <div>
-            <strong>Javob yozilmoqda</strong>
-            <span id="replyText"></span>
-          </div>
-          <button id="cancelReply" class="icon-btn">✕</button>
-        </div>
+    <section class="section container">
+      <div class="section-heading">
+        <div><span class="eyebrow">MIJOZLAR FIKRI</span><h2>Ular biz haqimizda</h2></div>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial"><div class="stars">★★★★★</div><p>“Divan juda chiroyli va qulay ekan. Yetkazib berish ham yaxshi tashkil qilindi.”</p><strong>— Madina A.</strong><small>Toshkent</small></article>
+        <article class="testimonial"><div class="stars">★★★★★</div><p>“Mahsulot rasmdagidek chiqdi. Dizayni va sifati juda yoqdi.”</p><strong>— Azizbek R.</strong><small>Samarqand</small></article>
+        <article class="testimonial"><div class="stars">★★★★★</div><p>“Uyimiz uchun kerakli mebellarni bir joydan topdik. Juda qulay do‘kon.”</p><strong>— Dilnoza K.</strong><small>Buxoro</small></article>
+      </div>
+    </section>
 
-        <div class="composer-area">
-          <div id="emojiPanel" class="picker-panel hidden"></div>
-          <div id="stickerPanel" class="picker-panel sticker-panel hidden"></div>
-          <div id="keyboardPanel" class="virtual-keyboard hidden"></div>
-
-          <div class="composer">
-            <button id="emojiButton" class="icon-btn" title="Emoji">☺</button>
-            <button id="stickerButton" class="icon-btn" title="Stikerlar">▧</button>
-            <button id="keyboardButton" class="icon-btn" title="Virtual klaviatura">⌨</button>
-            <button id="attachButton" class="icon-btn" title="Fayl biriktirish">＋</button>
-            <input id="fileInput" type="file" accept="image/*,.pdf,.txt" hidden>
-            <textarea id="messageInput" rows="1" placeholder="Xabar yozing..."></textarea>
-            <button id="sendButton" class="send-btn" title="Yuborish">➤</button>
-          </div>
-        </div>
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div><span class="eyebrow">YANGILIKLARDAN XABARDOR BO‘LING</span><h2>Yangi kolleksiyalar sizga birinchi bo‘lib yetib borsin.</h2></div>
+        <form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Elektron pochtangiz" required><button class="btn btn-dark">Obuna bo‘lish ↗</button></form>
       </div>
     </section>
   </main>
 
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <button id="closeModal" class="modal-close">✕</button>
-      <h2 id="modalTitle">Yangi chat</h2>
-      <div id="modalContent"></div>
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="logo" href="#top">HOME<span>STORE.</span></a><p>Uyingiz uchun qulaylik, go‘zallik va zamonaviy dizayn.</p></div>
+      <div><h4>Do‘kon</h4><a href="#products">Barcha mahsulotlar</a><a href="#categories">Kategoriyalar</a><a href="#new">Yangi kolleksiya</a></div>
+      <div><h4>Yordam</h4><a href="#about">Biz haqimizda</a><a href="#contact">Yetkazib berish</a><a href="#contact">Savol-javob</a></div>
+      <div><h4>Aloqa</h4><a href="tel:+998916100000">+998 91 610 00 00</a><a href="tel:+998901112233">+998 90 111 22 33</a><a href="mailto:hello@homestore.uz">hello@homestore.uz</a><p>Du–Sh: 09:00–20:00</p></div>
     </div>
-  </div>
+    <div class="container footer-bottom"><span>© 2026 HOME STORE. Barcha huquqlar himoyalangan.</span><span>Did bilan tanlangan. Mehr bilan yaratilgan.</span></div>
+  </footer>
 
-  <div id="toast" class="toast"></div>
+  <div class="overlay" id="overlay"></div>
 
-  <script src="./app.js"></script>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head"><h3>Savatcha <span id="drawerCartCount">(0)</span></h3><button class="icon-btn close-drawer" data-close="cartDrawer">✕</button></div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot"><div class="total-line"><span>Jami:</span><strong id="cartTotal">0 so‘m</strong></div><button class="btn btn-dark full-btn" id="checkoutOpen">Buyurtmani rasmiylashtirish ↗</button></div>
+  </aside>
+
+  <aside class="drawer" id="favoritesDrawer">
+    <div class="drawer-head"><h3>Sevimlilar</h3><button class="icon-btn close-drawer" data-close="favoritesDrawer">✕</button></div>
+    <div class="drawer-body" id="favoriteItems"></div>
+  </aside>
+
+  <section class="modal" id="productModal">
+    <button class="modal-close icon-btn" data-close="productModal">✕</button>
+    <div id="productModalContent"></div>
+  </section>
+
+  <section class="modal form-modal" id="checkoutModal">
+    <button class="modal-close icon-btn" data-close="checkoutModal">✕</button>
+    <span class="eyebrow">BUYURTMA</span><h2>Buyurtmani rasmiylashtirish</h2>
+    <form id="checkoutForm" class="stack-form">
+      <label>Ism va familiya<input name="name" required placeholder="Ismingiz"></label>
+      <label>Telefon raqami<input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+      <label>Yetkazib berish manzili<input name="address" required placeholder="Shahar, ko‘cha, uy"></label>
+      <label>Qo‘shimcha izoh<textarea name="note" rows="3" placeholder="Ixtiyoriy"></textarea></label>
+      <div class="total-line"><span>Buyurtma summasi:</span><strong id="checkoutTotal">0 so‘m</strong></div>
+      <button class="btn btn-dark full-btn">Buyurtmani tasdiqlash</button>
+    </form>
+  </section>
+
+  <section class="modal form-modal" id="profileModal">
+    <button class="modal-close icon-btn" data-close="profileModal">✕</button>
+    <span class="eyebrow">SHAXSIY KABINET</span><h2 id="profileTitle">Profilga kirish</h2>
+    <form id="profileForm" class="stack-form">
+      <label>Ism va familiya<input name="name" required placeholder="Ismingiz"></label>
+      <label>Telefon raqami<input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+      <button class="btn btn-dark full-btn">Saqlash</button>
+    </form>
+    <div id="profileInfo" class="profile-info hidden"></div>
+    <button class="btn btn-outline full-btn hidden" id="logoutBtn">Profildan chiqish</button>
+    <div id="orderHistory" class="order-history"></div>
+  </section>
+
+  <section class="modal success-modal" id="successModal">
+    <div class="success-icon">✓</div><h2>Rahmat!</h2><p id="successMessage">Amaliyot muvaffaqiyatli bajarildi.</p>
+    <button class="btn btn-dark" data-close="successModal">Davom etish</button>
+  </section>
+
+  <button class="back-top" id="backTop" aria-label="Tepaga qaytish">↑</button>
 </body>
 </html>
